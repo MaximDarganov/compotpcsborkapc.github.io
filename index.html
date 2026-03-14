@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompotPC - Профессиональная сборка компьютеров</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-microchip"></i>
+                    <span>CompotPC</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#configurator">Конфигуратор</a></li>
+                    <li><a href="#gallery">Готовые сборки</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                    <li><a href="admin/index.html" target="_blank">Админка</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="highlight">Идеальная</span> сборка компьютера
+                    <br>для любых задач
+                </h1>
+                <p class="hero-description">
+                    Профессиональная сборка ПК с гарантией качества. 
+                    Выберите компоненты или доверьтесь нашим экспертам.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('configurator')">
+                        <i class="fas fa-cogs"></i>
+                        Собрать ПК
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('gallery')">
+                        <i class="fas fa-eye"></i>
+                        Готовые сборки
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="pc-animation">
+                    <div class="pc-case">
+                        <div class="pc-screen"></div>
+                        <div class="pc-tower"></div>
+                        <div class="pc-lights"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Профессиональная сборка</h3>
+                    <p>Опытные мастера с многолетним стажем работы с компьютерными компонентами</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Гарантия качества</h3>
+                    <p>2 года гарантии на сборку и тестирование всех компонентов</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Максимальная производительность</h3>
+                    <p>Оптимизация всех компонентов для достижения пиковой производительности</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Техподдержка 24/7</h3>
+                    <p>Круглосуточная поддержка и консультации по всем вопросам</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PC Configurator Section -->
+    <section id="configurator" class="configurator">
+        <div class="container">
+            <h2 class="section-title">Конфигуратор ПК</h2>
+            <p class="section-subtitle">Соберите свой идеальный компьютер с проверкой совместимости</p>
+            
+            <!-- Preset Configurations -->
+            <div class="preset-configs">
+                <h3>Готовые конфигурации</h3>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="office">Офисная</button>
+                    <button class="preset-btn" data-preset="gaming-fhd">Игровая FHD</button>
+                    <button class="preset-btn" data-preset="gaming-2k">Игровая 2K</button>
+                    <button class="preset-btn" data-preset="gaming-4k">Игровая 4K</button>
+                    <button class="preset-btn" data-preset="workstation">Рабочая станция</button>
+                    <button class="preset-btn" data-preset="streaming">Стриминг</button>
+                </div>
+            </div>
+
+            <div class="configurator-container">
+                <div class="configurator-sidebar">
+                    <div class="config-category active" data-category="cpu">
+                        <i class="fas fa-microchip"></i>
+                        <span>Процессор</span>
+                        <span class="category-status" id="cpu-status">Не выбран</span>
+                    </div>
+                    <div class="config-category" data-category="gpu">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Видеокарта</span>
+                        <span class="category-status" id="gpu-status">Не выбрана</span>
+                    </div>
+                    <div class="config-category" data-category="ram">
+                        <i class="fas fa-memory"></i>
+                        <span>Оперативная память</span>
+                        <span class="category-status" id="ram-status">Не выбрана</span>
+                    </div>
+                    <div class="config-category" data-category="storage">
+                        <i class="fas fa-hdd"></i>
+                        <span>Накопитель</span>
+                        <span class="category-status" id="storage-status">Не выбран</span>
+                    </div>
+                    <div class="config-category" data-category="motherboard">
+                        <i class="fas fa-microchip"></i>
+                        <span>Материнская плата</span>
+                        <span class="category-status" id="motherboard-status">Не выбрана</span>
+                    </div>
+                    <div class="config-category" data-category="psu">
+                        <i class="fas fa-plug"></i>
+                        <span>Блок питания</span>
+                        <span class="category-status" id="psu-status">Не выбран</span>
+                    </div>
+                    <div class="config-category" data-category="cooling">
+                        <i class="fas fa-fan"></i>
+                        <span>Охлаждение</span>
+                        <span class="category-status" id="cooling-status">Не выбрано</span>
+                    </div>
+                    <div class="config-category" data-category="case">
+                        <i class="fas fa-desktop"></i>
+                        <span>Корпус</span>
+                        <span class="category-status" id="case-status">Не выбран</span>
+                    </div>
+                </div>
+
+                <div class="configurator-content">
+                    <!-- Filters -->
+                    <div class="config-filters">
+                        <div class="filter-group">
+                            <label>Цена:</label>
+                            <input type="range" id="price-filter" min="0" max="200000" value="200000">
+                            <span id="price-value">200,000 ₽</span>
+                        </div>
+                        <div class="filter-group">
+                            <label>Бренд:</label>
+                            <select id="brand-filter">
+                                <option value="">Все бренды</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Сортировка:</label>
+                            <select id="sort-filter">
+                                <option value="price-asc">Цена: по возрастанию</option>
+                                <option value="price-desc">Цена: по убыванию</option>
+                                <option value="name">По названию</option>
+                                <option value="popularity">По популярности</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" id="clear-filters">Очистить фильтры</button>
+                    </div>
+
+                    <!-- Component Panels -->
+                    <div class="config-panel active" id="cpu-panel">
+                        <h3>Выберите процессор</h3>
+                        <div class="component-grid" id="cpu-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="gpu-panel">
+                        <h3>Выберите видеокарту</h3>
+                        <div class="component-grid" id="gpu-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="ram-panel">
+                        <h3>Выберите оперативную память</h3>
+                        <div class="component-grid" id="ram-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="storage-panel">
+                        <h3>Выберите накопитель</h3>
+                        <div class="component-grid" id="storage-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="motherboard-panel">
+                        <h3>Выберите материнскую плату</h3>
+                        <div class="component-grid" id="motherboard-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="psu-panel">
+                        <h3>Выберите блок питания</h3>
+                        <div class="component-grid" id="psu-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="cooling-panel">
+                        <h3>Выберите систему охлаждения</h3>
+                        <div class="component-grid" id="cooling-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="config-panel" id="case-panel">
+                        <h3>Выберите корпус</h3>
+                        <div class="component-grid" id="case-grid">
+                            <!-- Components will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="configurator-summary">
+                    <h3>Ваша сборка</h3>
+                    
+                    <!-- Performance Estimate -->
+                    <div class="performance-estimate">
+                        <h4>Оценка производительности</h4>
+                        <div class="performance-bars">
+                            <div class="performance-bar">
+                                <span>Игры (FHD)</span>
+                                <div class="bar">
+                                    <div class="bar-fill" id="gaming-fhd-bar"></div>
+                                </div>
+                                <span id="gaming-fhd-score">0%</span>
+                            </div>
+                            <div class="performance-bar">
+                                <span>Игры (2K)</span>
+                                <div class="bar">
+                                    <div class="bar-fill" id="gaming-2k-bar"></div>
+                                </div>
+                                <span id="gaming-2k-score">0%</span>
+                            </div>
+                            <div class="performance-bar">
+                                <span>Игры (4K)</span>
+                                <div class="bar">
+                                    <div class="bar-fill" id="gaming-4k-bar"></div>
+                                </div>
+                                <span id="gaming-4k-score">0%</span>
+                            </div>
+                            <div class="performance-bar">
+                                <span>Работа</span>
+                                <div class="bar">
+                                    <div class="bar-fill" id="work-bar"></div>
+                                </div>
+                                <span id="work-score">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compatibility Check -->
+                    <div class="compatibility-check">
+                        <h4>Проверка совместимости</h4>
+                        <div class="compatibility-list" id="compatibility-list">
+                            <div class="compatibility-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Все компоненты совместимы</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-list">
+                        <div class="summary-item">
+                            <span>Процессор:</span>
+                            <span id="cpu-summary">Не выбран</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Видеокарта:</span>
+                            <span id="gpu-summary">Не выбрана</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>ОЗУ:</span>
+                            <span id="ram-summary">Не выбрано</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Накопитель:</span>
+                            <span id="storage-summary">Не выбран</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Материнская плата:</span>
+                            <span id="motherboard-summary">Не выбрана</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Блок питания:</span>
+                            <span id="psu-summary">Не выбран</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Охлаждение:</span>
+                            <span id="cooling-summary">Не выбрано</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Корпус:</span>
+                            <span id="case-summary">Не выбран</span>
+                        </div>
+                    </div>
+                    
+                    <div class="total-price">
+                        <span>Итого: <strong id="total-price">0 ₽</strong></span>
+                    </div>
+                    
+                    <div class="summary-actions">
+                        <button class="btn btn-secondary" id="save-config">Сохранить</button>
+                        <button class="btn btn-secondary" id="load-config">Загрузить</button>
+                        <button class="btn btn-secondary" id="compare-config">Сравнить</button>
+                        <button class="btn btn-primary" id="expert-opinion">Мнение эксперта</button>
+                        <button class="btn btn-primary btn-full" id="order-build">Заказать сборку</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Готовые сборки</h2>
+            <p class="section-subtitle">Проверенные конфигурации для разных задач</p>
+            
+            <div class="gallery-grid">
+                <div class="build-card">
+                    <div class="build-image">
+                        <div class="build-visual">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="build-badge">Популярно</div>
+                    </div>
+                    <div class="build-content">
+                        <h3>Gaming Beast</h3>
+                        <p>Игровая сборка для современных игр</p>
+                        <ul class="build-specs">
+                            <li>Intel Core i7-12700F</li>
+                            <li>RTX 4070 Ti</li>
+                            <li>32GB DDR4</li>
+                            <li>1TB NVMe SSD</li>
+                        </ul>
+                        <div class="build-price">125,000 ₽</div>
+                        <button class="btn btn-primary">Заказать</button>
+                    </div>
+                </div>
+
+                <div class="build-card">
+                    <div class="build-image">
+                        <div class="build-visual">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                    </div>
+                    <div class="build-content">
+                        <h3>Work Station</h3>
+                        <p>Рабочая станция для профессионалов</p>
+                        <ul class="build-specs">
+                            <li>Intel Core i9-12900F</li>
+                            <li>RTX 4080</li>
+                            <li>64GB DDR4</li>
+                            <li>2TB NVMe SSD</li>
+                        </ul>
+                        <div class="build-price">185,000 ₽</div>
+                        <button class="btn btn-primary">Заказать</button>
+                    </div>
+                </div>
+
+                <div class="build-card">
+                    <div class="build-image">
+                        <div class="build-visual">
+                            <i class="fas fa-home"></i>
+                        </div>
+                    </div>
+                    <div class="build-content">
+                        <h3>Home Office</h3>
+                        <p>Офисная сборка для повседневных задач</p>
+                        <ul class="build-specs">
+                            <li>Intel Core i5-12400F</li>
+                            <li>RTX 3060</li>
+                            <li>16GB DDR4</li>
+                            <li>512GB NVMe SSD</li>
+                        </ul>
+                        <div class="build-price">75,000 ₽</div>
+                        <button class="btn btn-primary">Заказать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Сборка ПК</h3>
+                    <p>Полная сборка компьютера с установкой ОС и драйверов</p>
+                    <span class="service-price">от 5,000 ₽</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Модернизация</h3>
+                    <p>Обновление компонентов существующего компьютера</p>
+                    <span class="service-price">от 3,000 ₽</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Ремонт</h3>
+                    <p>Диагностика и ремонт компьютерной техники</p>
+                    <span class="service-price">от 2,000 ₽</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Настройка</h3>
+                    <p>Оптимизация системы и установка программ</p>
+                    <span class="service-price">от 1,500 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+7 (999) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@compotpc.ru</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>г. Москва, ул. Техническая, 15</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Телефон" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Сообщение" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>CompotPC</span>
+                    </div>
+                    <p>Профессиональная сборка компьютеров с гарантией качества</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#services">Сборка ПК</a></li>
+                        <li><a href="#services">Модернизация</a></li>
+                        <li><a href="#services">Ремонт</a></li>
+                        <li><a href="#services">Настройка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>+7 (999) 123-45-67</li>
+                        <li>info@compotpc.ru</li>
+                        <li>г. Москва, ул. Техническая, 15</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Социальные сети</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CompotPC. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Expert Opinion Modal -->
+    <div id="expert-modal" class="modal">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Мнение эксперта</h3>
+                    <button class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="expert-form">
+                        <div class="form-group">
+                            <label>Ваше имя</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Бюджет</label>
+                            <select name="budget" required>
+                                <option value="">Выберите бюджет</option>
+                                <option value="50000-80000">50,000 - 80,000 ₽</option>
+                                <option value="80000-120000">80,000 - 120,000 ₽</option>
+                                <option value="120000-180000">120,000 - 180,000 ₽</option>
+                                <option value="180000-250000">180,000 - 250,000 ₽</option>
+                                <option value="250000+">250,000+ ₽</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Основное назначение</label>
+                            <select name="purpose" required>
+                                <option value="">Выберите назначение</option>
+                                <option value="gaming">Игры</option>
+                                <option value="work">Работа/Офис</option>
+                                <option value="streaming">Стриминг</option>
+                                <option value="content-creation">Создание контента</option>
+                                <option value="programming">Программирование</option>
+                                <option value="multimedia">Мультимедиа</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Дополнительные требования</label>
+                            <textarea name="requirements" rows="4" placeholder="Опишите ваши особые требования к сборке"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Получить консультацию</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparison-modal" class="modal">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Сравнение конфигураций</h3>
+                    <button class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="comparison-container">
+                        <div class="comparison-config" id="config-1">
+                            <h4>Текущая конфигурация</h4>
+                            <div class="comparison-list" id="comparison-list-1">
+                                <!-- Current config items -->
+                            </div>
+                            <div class="comparison-total">
+                                <strong>Итого: <span id="comparison-total-1">0 ₽</span></strong>
+                            </div>
+                        </div>
+                        <div class="comparison-config" id="config-2">
+                            <h4>Сравниваемая конфигурация</h4>
+                            <div class="comparison-list" id="comparison-list-2">
+                                <!-- Comparison config items -->
+                            </div>
+                            <div class="comparison-total">
+                                <strong>Итого: <span id="comparison-total-2">0 ₽</span></strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-actions">
+                        <button class="btn btn-secondary" id="load-comparison">Загрузить для сравнения</button>
+                        <button class="btn btn-primary" id="save-comparison">Сохранить сравнение</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save/Load Modal -->
+    <div id="save-load-modal" class="modal">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="save-load-title">Сохранить конфигурацию</h3>
+                    <button class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="save-form" class="save-load-form">
+                        <div class="form-group">
+                            <label>Название конфигурации</label>
+                            <input type="text" id="config-name" placeholder="Моя игровая сборка" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="config-description" rows="3" placeholder="Описание вашей сборки"></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="save-config-btn">Сохранить</button>
+                    </div>
+                    
+                    <div id="load-form" class="save-load-form" style="display: none;">
+                        <div class="saved-configs" id="saved-configs">
+                            <!-- Saved configurations will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

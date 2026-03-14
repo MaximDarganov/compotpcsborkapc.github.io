@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompotPC Admin - Управление базой данных</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <span>CompotPC Admin</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="export-data">
+                    <i class="fas fa-download"></i>
+                    Экспорт данных
+                </button>
+                <button class="btn btn-primary" id="sync-main-site">
+                    <i class="fas fa-sync"></i>
+                    Синхронизировать
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <div class="nav-section">
+                    <h3>Управление</h3>
+                    <ul>
+                        <li class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Панель управления</span>
+                        </li>
+                        <li class="nav-item" data-section="components">
+                            <i class="fas fa-microchip"></i>
+                            <span>Комплектующие</span>
+                        </li>
+                        <li class="nav-item" data-section="builds">
+                            <i class="fas fa-desktop"></i>
+                            <span>Готовые сборки</span>
+                        </li>
+                        <li class="nav-item" data-section="images">
+                            <i class="fas fa-images"></i>
+                            <span>Изображения</span>
+                        </li>
+                        <li class="nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Настройки</span>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="admin-section active">
+                <div class="section-header">
+                    <h1>Панель управления</h1>
+                    <p>Обзор системы и статистика</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-components">0</h3>
+                            <p>Комплектующих</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-builds">0</h3>
+                            <p>Готовых сборок</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-images">0</h3>
+                            <p>Изображений</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="db-size">0 KB</h3>
+                            <p>Размер БД</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="dashboard-card">
+                        <h3>Последние изменения</h3>
+                        <div class="activity-list" id="activity-list">
+                            <!-- Activity items will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Быстрые действия</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="showSection('components')">
+                                <i class="fas fa-plus"></i>
+                                Добавить компонент
+                            </button>
+                            <button class="btn btn-primary" onclick="showSection('builds')">
+                                <i class="fas fa-plus"></i>
+                                Создать сборку
+                            </button>
+                            <button class="btn btn-secondary" onclick="showSection('images')">
+                                <i class="fas fa-upload"></i>
+                                Загрузить изображения
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Components Section -->
+            <section id="components-section" class="admin-section">
+                <div class="section-header">
+                    <h1>Управление комплектующими</h1>
+                    <button class="btn btn-primary" id="add-component">
+                        <i class="fas fa-plus"></i>
+                        Добавить компонент
+                    </button>
+                </div>
+
+                <div class="components-filters">
+                    <div class="filter-group">
+                        <label>Категория:</label>
+                        <select id="component-category-filter">
+                            <option value="">Все категории</option>
+                            <option value="cpu">Процессоры</option>
+                            <option value="gpu">Видеокарты</option>
+                            <option value="ram">Оперативная память</option>
+                            <option value="storage">Накопители</option>
+                            <option value="motherboard">Материнские платы</option>
+                            <option value="psu">Блоки питания</option>
+                            <option value="cooling">Охлаждение</option>
+                            <option value="case">Корпуса</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Бренд:</label>
+                        <select id="component-brand-filter">
+                            <option value="">Все бренды</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Поиск:</label>
+                        <input type="text" id="component-search" placeholder="Название компонента...">
+                    </div>
+                </div>
+
+                <div class="components-table-container">
+                    <table class="components-table" id="components-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Категория</th>
+                                <th>Бренд</th>
+                                <th>Цена</th>
+                                <th>Изображение</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="components-tbody">
+                            <!-- Components will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Builds Section -->
+            <section id="builds-section" class="admin-section">
+                <div class="section-header">
+                    <h1>Управление готовыми сборками</h1>
+                    <button class="btn btn-primary" id="add-build">
+                        <i class="fas fa-plus"></i>
+                        Создать сборку
+                    </button>
+                </div>
+
+                <div class="builds-grid" id="builds-grid">
+                    <!-- Builds will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Images Section -->
+            <section id="images-section" class="admin-section">
+                <div class="section-header">
+                    <h1>Управление изображениями</h1>
+                    <button class="btn btn-primary" id="upload-images">
+                        <i class="fas fa-upload"></i>
+                        Загрузить изображения
+                    </button>
+                </div>
+
+                <div class="image-upload-area" id="image-upload-area">
+                    <div class="upload-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Перетащите изображения сюда</h3>
+                        <p>или нажмите для выбора файлов</p>
+                        <input type="file" id="image-input" multiple accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="images-grid" id="images-grid">
+                    <!-- Images will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="admin-section">
+                <div class="section-header">
+                    <h1>Настройки системы</h1>
+                </div>
+
+                <div class="settings-content">
+                    <div class="settings-card">
+                        <h3>База данных</h3>
+                        <div class="setting-item">
+                            <label>Автоматическое резервное копирование:</label>
+                            <input type="checkbox" id="auto-backup" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Интервал резервного копирования:</label>
+                            <select id="backup-interval">
+                                <option value="1">Каждый час</option>
+                                <option value="6">Каждые 6 часов</option>
+                                <option value="24" selected>Ежедневно</option>
+                                <option value="168">Еженедельно</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>API настройки</h3>
+                        <div class="setting-item">
+                            <label>API ключ:</label>
+                            <input type="text" id="api-key" placeholder="Введите API ключ">
+                        </div>
+                        <div class="setting-item">
+                            <label>URL основного сайта:</label>
+                            <input type="url" id="main-site-url" value="../index.html">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Система</h3>
+                        <div class="setting-item">
+                            <label>Максимальный размер изображения (MB):</label>
+                            <input type="number" id="max-image-size" value="5" min="1" max="50">
+                        </div>
+                        <div class="setting-item">
+                            <label>Поддерживаемые форматы:</label>
+                            <input type="text" id="supported-formats" value="jpg,jpeg,png,webp" readonly>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Component Modal -->
+    <div id="component-modal" class="modal">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="component-modal-title">Добавить компонент</h3>
+                    <button class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="component-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Название *</label>
+                                <input type="text" id="component-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Категория *</label>
+                                <select id="component-category" required>
+                                    <option value="">Выберите категорию</option>
+                                    <option value="cpu">Процессор</option>
+                                    <option value="gpu">Видеокарта</option>
+                                    <option value="ram">Оперативная память</option>
+                                    <option value="storage">Накопитель</option>
+                                    <option value="motherboard">Материнская плата</option>
+                                    <option value="psu">Блок питания</option>
+                                    <option value="cooling">Охлаждение</option>
+                                    <option value="case">Корпус</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Бренд *</label>
+                                <input type="text" id="component-brand" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Цена (₽) *</label>
+                                <input type="number" id="component-price" required min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="component-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Характеристики (JSON)</label>
+                            <textarea id="component-specs" rows="5" placeholder='{"cores": 6, "threads": 12, "socket": "LGA1700"}'></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Изображение</label>
+                            <input type="file" id="component-image" accept="image/*">
+                            <div class="image-preview" id="component-image-preview"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('component-modal')">Отмена</button>
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Build Modal -->
+    <div id="build-modal" class="modal">
+        <div class="modal-overlay">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3 id="build-modal-title">Создать сборку</h3>
+                    <button class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="build-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Название сборки *</label>
+                                <input type="text" id="build-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Тип сборки *</label>
+                                <select id="build-type" required>
+                                    <option value="">Выберите тип</option>
+                                    <option value="office">Офисная</option>
+                                    <option value="gaming-fhd">Игровая FHD</option>
+                                    <option value="gaming-2k">Игровая 2K</option>
+                                    <option value="gaming-4k">Игровая 4K</option>
+                                    <option value="workstation">Рабочая станция</option>
+                                    <option value="streaming">Стриминг</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="build-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Компоненты сборки</label>
+                            <div class="build-components" id="build-components">
+                                <!-- Component selection will be here -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Изображение сборки</label>
+                            <input type="file" id="build-image" accept="image/*">
+                            <div class="image-preview" id="build-image-preview"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('build-modal')">Отмена</button>
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
